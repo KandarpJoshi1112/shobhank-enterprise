@@ -3,25 +3,72 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Colors */
+  --color-teal: #1A6B6B;
+  --color-teal-dark: #0f4545;
+  --color-teal-light: #e8f4f4;
+  --color-copper: #C07A50;
+  --color-copper-dark: #8c4e25;
+  --color-copper-light: #f9ede4;
+  --color-navy: #1C2D3A;
+  --color-offwhite: #F8F8F8;
+
+  /* Defaults */
+  --background: var(--color-offwhite);
+  --foreground: var(--color-navy);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ─── Base ─── */
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background-color: var(--color-copper);
+  color: white;
+}
+
+/* ─── Section Label (—— LABEL) ─── */
+@layer components {
+  .section-label {
+    @apply flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-copper mb-6;
+  }
+  .section-label::before {
+    content: "";
+    @apply block w-8 h-[2px] bg-copper;
+  }
+
+  /* Serif heading with copper italic keyword */
+  .heading-serif {
+    @apply font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight;
+  }
+  .heading-serif em {
+    @apply not-italic text-copper;
+    font-style: italic;
+  }
+}
+
+/* ─── Marquee Animation ─── */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ─── Smooth scroll ─── */
+html {
+  scroll-behavior: smooth;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
   }
 }
